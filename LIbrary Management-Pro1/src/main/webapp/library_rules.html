@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE College Library — Rules</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Georgia, serif;
+            background: #0f0c29;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            max-width: 680px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            animation: slideUp .5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Header ── */
+        .header {
+            background: linear-gradient(135deg, #302b63, #0f0c29);
+            color: #fff;
+            text-align: center;
+            padding: 44px 30px 36px;
+        }
+        .header .icon { font-size: 3.8rem; margin-bottom: 14px; }
+        .header h1   { font-size: 1.9rem; letter-spacing: .5px; }
+        .header p    { margin-top: 8px; opacity: .8; font-size: .95rem; }
+        .badge {
+            display: inline-block;
+            margin-top: 16px;
+            background: #e94560;
+            color: #fff;
+            font-size: .72rem;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 18px;
+            border-radius: 20px;
+        }
+
+        /* ── Rules ── */
+        .rules { padding: 36px 44px 24px; }
+        .rules h2 {
+            color: #302b63;
+            font-size: 1.1rem;
+            margin-bottom: 22px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .rule {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #f2f2f2;
+        }
+        .rule:last-of-type { border-bottom: none; }
+
+        .num {
+            flex-shrink: 0;
+            width: 32px; height: 32px;
+            background: #302b63;
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+        }
+
+        .rule-text { color: #444; line-height: 1.65; font-size: .95rem; }
+        .rule-text strong { color: #1a1a2e; }
+
+        /* ── Footer / CTA ── */
+        .footer {
+            background: #f8f9fb;
+            padding: 28px 44px 36px;
+            text-align: center;
+        }
+
+        .btn-enter {
+            display: inline-block;
+            background: linear-gradient(135deg, #302b63, #e94560);
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 54px;
+            border-radius: 40px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            box-shadow: 0 6px 24px rgba(233,69,96,.35);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-enter:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 32px rgba(233,69,96,.45);
+        }
+
+        .footer small {
+            display: block;
+            margin-top: 14px;
+            color: #aaa;
+            font-size: .78rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <div class="header">
+        <div class="icon">📚</div>
+        <h1>ACE College Library</h1>
+        <p>Knowledge is the key that opens every door.</p>
+        <span class="badge">📋 Library Rules — Please Read</span>
+    </div>
+
+    <div class="rules">
+        <h2>📜 Rules &amp; Guidelines for Students</h2>
+
+        <div class="rule">
+            <div class="num">1</div>
+            <div class="rule-text">
+                <strong>Silence is Golden:</strong>
+                Maintain silence at all times. Loud conversations and phone calls are strictly prohibited inside the library.
+            </div>
+        </div>
+
+        <div class="rule">
+            <div class="num">2</div>
+            <div class="rule-text">
+                <strong>Valid ID Required:</strong>
+                Carry your student ID card at all times. Log in with your registered credentials to access library computers and digital resources.
+            </div>
+        </div>
+
+        <div class="rule">
+            <div class="num">3</div>
+            <div class="rule-text">
+                <strong>Always Log Out:</strong>
+                <strong>Your session expires automatically after 2 minutes of inactivity</strong> for security. Always click Logout before you leave a computer.
+            </div>
+        </div>
+
+        <div class="rule">
+            <div class="num">4</div>
+            <div class="rule-text">
+                <strong>Handle Books with Care:</strong>
+                Return borrowed books on or before the due date. Report any damaged or lost books to the librarian immediately.
+            </div>
+        </div>
+
+        <div class="rule">
+            <div class="num">5</div>
+            <div class="rule-text">
+                <strong>No Food or Drinks:</strong>
+                Consumption of food or beverages near library computers and bookshelves is strictly not allowed.
+            </div>
+        </div>
+
+        <div class="rule">
+            <div class="num">6</div>
+            <div class="rule-text">
+                <strong>Academic Use Only:</strong>
+                Library computers and internet are for academic purposes only. Misuse will result in immediate revocation of access.
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="login.html" class="btn-enter">✅ &nbsp;I Agree — Enter Library</a>
+        <small>By clicking above, you agree to abide by all library rules.</small>
+    </div>
+
+</div>
+</body>
+</html>

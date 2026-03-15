@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE Library — Book Not Found</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 60px 50px;
+            max-width: 580px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+            animation: pop .5s cubic-bezier(.175,.885,.32,1.275);
+        }
+
+        @keyframes pop {
+            from { opacity: 0; transform: scale(.92); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .emoji { font-size: 5rem; margin-bottom: 18px; }
+
+        h1 { color: #1a1a2e; font-size: 2rem; margin-bottom: 8px; }
+
+        .badge-404 {
+            display: inline-block;
+            background: #e94560;
+            color: #fff;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: .82rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: .5px;
+        }
+
+        p { color: #666; line-height: 1.75; font-size: .97rem; }
+
+        .searched {
+            display: inline-block;
+            margin: 18px 0 8px;
+            background: #f6f6f6;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 10px 24px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #e94560;
+            letter-spacing: 1px;
+        }
+
+        /* Valid IDs hint box */
+        .hint-box {
+            background: #f4f2ff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 24px 0;
+            text-align: left;
+        }
+        .hint-box h3 {
+            color: #302b63;
+            font-size: .92rem;
+            margin-bottom: 12px;
+        }
+        .id-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .chip {
+            background: #302b63;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: .82rem;
+            cursor: pointer;
+            border: none;
+            transition: background .2s;
+        }
+        .chip:hover { background: #e94560; }
+
+        .hint-box ul { padding-left: 18px; }
+        .hint-box li { color: #555; font-size: .86rem; margin-bottom: 5px; line-height: 1.5; }
+
+        /* Action buttons */
+        .actions { display: flex; gap: 12px; justify-content: center; margin-top: 28px; }
+
+        .btn {
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-size: .92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .2s;
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #302b63, #e94560);
+            color: #fff;
+        }
+        .btn-secondary {
+            background: #f0f0f5;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <div class="emoji">📖</div>
+    <h1>Book Not Found!</h1>
+    <span class="badge-404">Error 404</span>
+
+    <p>We searched every shelf in the library, but couldn't find a book with this ID:</p>
+    <div class="searched" id="searchedId">—</div>
+    <p>The ID might be incorrect, or the book hasn't been added to the catalog yet.</p>
+
+    <div class="hint-box">
+        <h3>💡 Try one of these valid Book IDs:</h3>
+        <div class="id-chips">
+            <button class="chip" onclick="tryBook('CS101')">CS101</button>
+            <button class="chip" onclick="tryBook('DB202')">DB202</button>
+            <button class="chip" onclick="tryBook('OS303')">OS303</button>
+            <button class="chip" onclick="tryBook('NET404')">NET404</button>
+            <button class="chip" onclick="tryBook('ML505')">ML505</button>
+            <button class="chip" onclick="tryBook('WEB606')">WEB606</button>
+        </div>
+        <ul>
+            <li>Book IDs are case-insensitive (e.g., <code>cs101</code> = <code>CS101</code>)</li>
+            <li>Double-check the spelling of the book code</li>
+            <li>Ask the librarian for the correct catalog ID</li>
+        </ul>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-secondary" onclick="history.back()">← Go Back</button>
+        <a href="index.html" class="btn btn-primary">🏠 Library Home</a>
+    </div>
+
+</div>
+
+<script>
+    // Show what the student actually typed in the URL
+    const parts  = location.pathname.split('/');
+    const bookId = parts[parts.length - 1];
+
+    const el = document.getElementById('searchedId');
+    el.textContent = (bookId && bookId !== 'book_not_found.html')
+        ? '/' + decodeURIComponent(bookId)
+        : '(unknown URL)';
+
+    // Clicking a chip navigates to that book's URL
+    function tryBook(id) {
+        const ctx = location.pathname.split('/')[1]; // e.g. ACE-Intellectual-Hub
+        window.location.href = '/' + ctx + '/findBook/' + id;
+    }
+</script>
+</body>
+</html>

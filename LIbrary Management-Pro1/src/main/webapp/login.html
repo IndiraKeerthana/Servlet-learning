@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE Library — Student Login</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 50px 44px;
+            width: 420px;
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+            animation: slideUp .4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo { text-align: center; margin-bottom: 32px; }
+        .logo .icon { font-size: 2.8rem; }
+        .logo h1 { color: #1a1a2e; font-size: 1.5rem; margin-top: 10px; }
+        .logo p  { color: #999; font-size: .85rem; margin-top: 5px; }
+
+        /* alerts */
+        .alert {
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: .86rem;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 9px;
+        }
+        .alert.timeout {
+            background: #fff8e1;
+            border: 1px solid #ffc107;
+            color: #7d5a00;
+        }
+        .alert.error {
+            background: #fde8e8;
+            border: 1px solid #e94560;
+            color: #a01030;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-size: .85rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-size: .97rem;
+            margin-bottom: 18px;
+            outline: none;
+            transition: border-color .2s;
+            font-family: inherit;
+        }
+        input:focus { border-color: #302b63; }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #302b63, #e94560);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity .2s;
+            letter-spacing: .3px;
+        }
+        .btn-login:hover { opacity: .9; }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+            font-size: .83rem;
+            color: #aaa;
+        }
+        .back a { color: #302b63; font-weight: 700; text-decoration: none; }
+
+        .demo {
+            background: #f4f2ff;
+            border-radius: 10px;
+            padding: 13px 16px;
+            margin-top: 22px;
+            font-size: .8rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        .demo strong { color: #302b63; display: block; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <div class="logo">
+        <div class="icon">🔐</div>
+        <h1>ACE College Library</h1>
+        <p>Login with your student credentials</p>
+    </div>
+
+    <!-- Session timeout alert -->
+    <div class="alert timeout" id="timeoutAlert">
+        ⏰ Session expired after 2 min of inactivity. Please login again.
+    </div>
+
+    <!-- Wrong credentials alert (set via server / JS) -->
+    <div class="alert error" id="errorAlert">
+        ❌ <span id="errMsg">Invalid username or password.</span>
+    </div>
+
+    <form action="login" method="post">
+        <label for="username">👤 Student Username</label>
+        <input type="text"     id="username" name="username" placeholder="e.g. alice" required autofocus>
+
+        <label for="password">🔑 Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+        <button type="submit" class="btn-login">🚪 Enter Library</button>
+    </form>
+
+    <div class="back">
+        <a href="library_rules.html">← Back to Library Rules</a>
+    </div>
+
+    <div class="demo">
+        <strong>🧪 Demo Accounts</strong>
+        alice / pass123 &nbsp;|&nbsp; bob / library@99 &nbsp;|&nbsp; librarian / admin2024
+    </div>
+
+</div>
+
+<script>
+    const p = new URLSearchParams(location.search);
+    if (p.get('timeout') === 'true') {
+        document.getElementById('timeoutAlert').style.display = 'flex';
+    }
+    if (p.get('error') === 'invalid') {
+        document.getElementById('errorAlert').style.display = 'flex';
+    }
+    if (p.get('error') === 'missing') {
+        const el = document.getElementById('errorAlert');
+        el.querySelector('#errMsg').textContent = 'Please enter both username and password.';
+        el.style.display = 'flex';
+    }
+</script>
+</body>
+</html>

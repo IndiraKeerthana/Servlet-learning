@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>ACE-Intellectual-Hub</display-name>
+    <description>ACE College Library — Guest Entrance, Session Security, Friendly 404</description>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MISSION 1 + 2 + 3 — GuestEntranceFilter
+         Intercepts every request (/*) and handles all 3 missions
+         ═══════════════════════════════════════════════════════ -->
+    <filter>
+        <filter-name>GuestEntranceFilter</filter-name>
+        <filter-class>filters.GuestEntranceFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>GuestEntranceFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ═══════════════════════════════════════════════════════
+         Login & Logout Servlets
+         ═══════════════════════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>servlets.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>servlets.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MISSION 3 — Session Timeout: 2 minutes server-side
+         Works together with the filter's manual idle-time check
+         ═══════════════════════════════════════════════════════ -->
+    <session-config>
+        <session-timeout>2</session-timeout>   <!-- minutes -->
+    </session-config>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MISSION 2 — Global Friendly 404 (catches any missed URL)
+         ═══════════════════════════════════════════════════════ -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/book_not_found.html</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/book_not_found.html</location>
+    </error-page>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MISSION 1 — Default welcome files (Guest Entrance order)
+         Tomcat tries library_rules.html first, then login.html
+         ═══════════════════════════════════════════════════════ -->
+    <welcome-file-list>
+        <welcome-file>library_rules.html</welcome-file>
+        <welcome-file>login.html</welcome-file>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+</web-app>

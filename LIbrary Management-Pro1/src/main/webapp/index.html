@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE Library — Home</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f8; min-height: 100vh; }
+
+        /* ── Nav ── */
+        nav {
+            background: linear-gradient(135deg, #0f0c29, #302b63);
+            color: #fff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,.3);
+        }
+        .brand { font-size: 1.25rem; font-weight: 700; }
+        .brand span { color: #e94560; }
+
+        .nav-right { display: flex; align-items: center; gap: 18px; }
+
+        .session-pill {
+            background: #e94560;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: .8rem;
+            font-weight: 700;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.65;} }
+
+        .btn-nav {
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,.35);
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: .85rem;
+            transition: background .2s;
+        }
+        .btn-nav:hover { background: rgba(255,255,255,.15); }
+
+        /* ── Main ── */
+        main { max-width: 1020px; margin: 40px auto; padding: 0 20px; }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #302b63, #e94560);
+            color: #fff;
+            border-radius: 18px;
+            padding: 36px 42px;
+            margin-bottom: 32px;
+        }
+        .welcome-banner h2 { font-size: 1.75rem; margin-bottom: 8px; }
+        .welcome-banner p  { opacity: .88; font-size: .97rem; }
+
+        h3 { color: #1a1a2e; font-size: 1.05rem; margin-bottom: 18px; }
+
+        /* ── Catalog Grid ── */
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .book-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.07);
+            border-left: 5px solid #302b63;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .book-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+        .book-card.test-404 { border-left-color: #e94560; }
+
+        .b-icon { font-size: 2rem; margin-bottom: 10px; }
+        .b-title { color: #1a1a2e; font-size: .97rem; font-weight: 700; margin-bottom: 4px; }
+        .b-author { color: #999; font-size: .82rem; margin-bottom: 12px; }
+
+        .id-tag {
+            font-family: 'Courier New', monospace;
+            background: #f0f2f8;
+            color: #302b63;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+        .test-404 .id-tag { background: #fde8e8; color: #e94560; }
+
+        .status { font-size: .8rem; font-weight: 700; margin-top: 9px; }
+        .yes { color: #27ae60; }
+        .no  { color: #e94560; }
+
+        /* ── Security note ── */
+        .sec-note {
+            background: #fff8e1;
+            border: 1px solid #ffc107;
+            border-radius: 12px;
+            padding: 18px 22px;
+            color: #7d5a00;
+            font-size: .9rem;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        footer {
+            text-align: center;
+            color: #bbb;
+            font-size: .8rem;
+            padding: 32px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">📚 ACE &nbsp;<span>Intellectual Hub</span></div>
+    <div class="nav-right">
+        <div class="session-pill">⏱ Session: <span id="timer">2:00</span></div>
+        <a href="logout" class="btn-nav">🚪 Logout</a>
+    </div>
+</nav>
+
+<main>
+    <div class="welcome-banner">
+        <h2>🎓 Welcome to ACE College Library!</h2>
+        <p>Browse the catalog below. Click any book to view details. Remember to Logout when you're done!</p>
+    </div>
+
+    <h3>📚 Book Catalog — Click to open</h3>
+
+    <div class="catalog">
+
+        <a href="findBook/CS101" class="book-card">
+            <div class="b-icon">💻</div>
+            <div class="b-title">Introduction to Java</div>
+            <div class="b-author">Herbert Schildt</div>
+            <span class="id-tag">CS101</span>
+            <div class="status yes">✅ Available</div>
+        </a>
+
+        <a href="findBook/DB202" class="book-card">
+            <div class="b-icon">🗄️</div>
+            <div class="b-title">Database Management Systems</div>
+            <div class="b-author">Ramez Elmasri</div>
+            <span class="id-tag">DB202</span>
+            <div class="status yes">✅ Available</div>
+        </a>
+
+        <a href="findBook/OS303" class="book-card">
+            <div class="b-icon">⚙️</div>
+            <div class="b-title">Operating System Concepts</div>
+            <div class="b-author">Abraham Silberschatz</div>
+            <span class="id-tag">OS303</span>
+            <div class="status no">❌ Checked Out</div>
+        </a>
+
+        <a href="findBook/NET404" class="book-card">
+            <div class="b-icon">🌐</div>
+            <div class="b-title">Computer Networks</div>
+            <div class="b-author">Andrew Tanenbaum</div>
+            <span class="id-tag">NET404</span>
+            <div class="status yes">✅ Available</div>
+        </a>
+
+        <a href="findBook/ML505" class="book-card">
+            <div class="b-icon">🤖</div>
+            <div class="b-title">Pattern Recognition &amp; ML</div>
+            <div class="b-author">Christopher Bishop</div>
+            <span class="id-tag">ML505</span>
+            <div class="status no">❌ Checked Out</div>
+        </a>
+
+        <a href="findBook/WEB606" class="book-card">
+            <div class="b-icon">🎨</div>
+            <div class="b-title">HTML &amp; CSS: Design &amp; Build</div>
+            <div class="b-author">Jon Duckett</div>
+            <span class="id-tag">WEB606</span>
+            <div class="status yes">✅ Available</div>
+        </a>
+
+        <!-- Intentional bad URL → triggers Mission 2 friendly 404 -->
+        <a href="findBook/Magic123" class="book-card test-404">
+            <div class="b-icon">🔮</div>
+            <div class="b-title">Magic123 — Test Friendly 404</div>
+            <div class="b-author">Click to see book_not_found.html</div>
+            <span class="id-tag">Magic123</span>
+        </a>
+
+    </div>
+
+    <div class="sec-note">
+        🔒 <span><strong>Security Reminder:</strong> Your session expires automatically after
+        <strong>2 minutes of inactivity</strong>. Always click <strong>Logout</strong>
+        before leaving the computer.</span>
+    </div>
+</main>
+
+<footer>ACE-Intellectual-Hub &copy; 2024 &nbsp;|&nbsp; Built with Java Servlet Filter</footer>
+
+<script>
+    // ── Client-side 2-min countdown (mirrors server GuestEntranceFilter) ──
+    let secs = 120;
+
+    const timerEl = document.getElementById('timer');
+
+    function tick() {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        timerEl.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+        if (secs <= 0) {
+            window.location.href = 'login.html?timeout=true';
+        }
+        secs--;
+    }
+
+    setInterval(tick, 1000);
+
+    // Reset on any user activity
+    ['click', 'keypress', 'mousemove', 'scroll'].forEach(evt =>
+        document.addEventListener(evt, () => { secs = 120; })
+    );
+</script>
+</body>
+</html>
